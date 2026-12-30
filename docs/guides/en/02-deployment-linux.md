@@ -1,5 +1,8 @@
 # Cookella — Production Deployment on Linux
 
+> **Update (commit `2dc55c0` on `orchestrator/run-3qj038s6`):** the delivery blockers described in this guide are fixed — `npm test` 718/718, `npx tsc --noEmit` 0 errors, `npm run build` runs the PWA step and `next build`, and a smoke run returns 200 for `/en`, `/fa`, `/en/countries`, `/fa/categories`, `/en/search`, `/en/recipes/ghormeh-sabzi`, `/robots.txt`, `/sitemap.xml` with `<html lang="fa" dir="rtl">`. Where a section below still calls a P0 gap open, read it as the finding that has since been closed; the full list and the remaining gaps are in `00-qa-code-review.md` → *Resolution status*.
+
+
 Target: a single Ubuntu 22.04/24.04 host running Cookella as a non-root systemd service on
 `127.0.0.1:3000`, behind nginx with Let's Encrypt TLS. SQLite file and backups live under
 `/var/lib/cookella`; the application checkout lives in `/opt/cookella`.

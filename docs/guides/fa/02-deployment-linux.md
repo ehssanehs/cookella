@@ -1,5 +1,8 @@
 # Cookella — استقرار در محیط تولید روی لینوکس
 
+> **به‌روزرسانی (کامیت `2dc55c0` روی `orchestrator/run-3qj038s6`):** موانع تحویل که در این راهنما توصیف شده‌اند رفع شدند — `npm test` برابر ۷۱۸/۷۱۸، `npx tsc --noEmit` صفر خطا، `npm run build` هر دو مرحلهٔ PWA و `next build` را اجرا می‌کند، و اجرای دود برای `/en`، `/fa`، `/en/countries`، `/fa/categories`، `/en/search`، `/en/recipes/ghormeh-sabzi`، `/robots.txt` و `/sitemap.xml` کد ۲۰۰ برگرداند و صفحهٔ فارسی `<html lang="fa" dir="rtl">` دارد. هرجا در این راهنما نوشته شده شکافی باز است، همان یافته‌ای است که از آن زمان بسته شده؛ فهرست کامل و شکاف‌های باقی‌مانده در `00-qa-code-review.md` بخش «وضعیت رفع» آمده است.
+
+
 هدف: یک سرور Ubuntu 22.04/24.04 که Cookella را به‌صورت سرویس systemd با کاربر غیرروت روی
 `127.0.0.1:3000` اجرا می‌کند، پشت nginx با گواهی TLS از Let's Encrypt. فایل SQLite و نسخه‌های
 پشتیبان در `/var/lib/cookella` قرار می‌گیرند و کد برنامه در `/opt/cookella`.

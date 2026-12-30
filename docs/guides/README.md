@@ -8,14 +8,16 @@ food-discovery platform delivered by the AI Development Orchestrator (PR
 Stack: Next.js 16.5.3 App Router + React 19.3.1 + TypeScript 7.1.2, Node.js ≥ 24 (built-in
 `node:sqlite`, no ORM, no external database, no API keys, no network at runtime), npm.
 
-> **Status of the delivery (read before deploying).** The domain and data layers are complete and
-> backed by 715 `node --test` tests (714 pass / 1 fail on the published branch). The web layer is
-> **not yet runnable**: `npx next build` fails with “doesn’t have a root layout” because
-> `src/app/layout.tsx` is missing, `npx tsc --noEmit` reports 270 errors, `npm run build` only
-> generates PWA assets (`scripts/build-pwa.mjs`), `npm start` still runs the scaffold stub
-> `src/index.ts`, the published PR lost the binary PWA icons (`public/icons/*.png` → 1 failing
-> test), and 194 `.npm/_cacache` files were committed. Every deployment guide starts with the same
-> “before you deploy” fix list; see `00-qa-code-review.md`.
+> **Status of the delivery (updated after commit `2dc55c0`).** The web layer is now buildable and
+> runnable: `src/app/layout.tsx` (root layout with `lang`/`dir`), `src/proxy.ts`, `next.config.mjs`,
+> a real `npm run build` (PWA artifacts + `next build`), `npm start` = `next start`, the
+> `/[locale]` homepage, `/sitemap.xml` and `/robots.txt` routes, `npx tsc --noEmit` with 0 errors,
+> and `npm test` 718/718. A smoke run against `next start` returns 200 for `/en`, `/fa`,
+> `/en/countries`, `/fa/categories`, `/en/search`, `/en/recipes/ghormeh-sabzi`, `/robots.txt` and
+> `/sitemap.xml`; `/` redirects 307 → `/en`; `/fa` renders `<html lang="fa" dir="rtl">`.
+> Remaining product gaps (UI pages for cookbook, shopping, meal plans, profile, submissions,
+> moderation, admin; password-recovery code consumption; `POST /api/uploads`; proxy trust for rate
+> limiting) are listed in `00-qa-code-review.md` → *Resolution status*.
 
 ## Documents
 

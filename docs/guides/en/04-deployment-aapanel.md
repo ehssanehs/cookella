@@ -1,5 +1,8 @@
 # 04 — Deploying Cookella on aaPanel
 
+> **Update (commit `2dc55c0` on `orchestrator/run-3qj038s6`):** the delivery blockers described in this guide are fixed — `npm test` 718/718, `npx tsc --noEmit` 0 errors, `npm run build` runs the PWA step and `next build`, and a smoke run returns 200 for `/en`, `/fa`, `/en/countries`, `/fa/categories`, `/en/search`, `/en/recipes/ghormeh-sabzi`, `/robots.txt`, `/sitemap.xml` with `<html lang="fa" dir="rtl">`. Where a section below still calls a P0 gap open, read it as the finding that has since been closed; the full list and the remaining gaps are in `00-qa-code-review.md` → *Resolution status*.
+
+
 This guide deploys Cookella on a Linux server managed by **aaPanel** with **Nginx**: Node.js 24, the app code under `/www/wwwroot/cookella`, a persistent data directory under `/www/data/cookella`, a Supervisor/daemon process bound to `127.0.0.1:3000`, an Nginx reverse proxy on ports 80/443 with Let's Encrypt, and a cron job that takes SQLite backups.
 
 Cookella has no external database and no API keys. What it does need is a **Node.js ≥ 24** runtime and a **persistent disk** for the SQLite database, uploads and backups.

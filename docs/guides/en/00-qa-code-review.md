@@ -1,5 +1,8 @@
 # Cookella — QA code review of PR #1
 
+> **Update (commit `2dc55c0` on `orchestrator/run-3qj038s6`):** the delivery blockers described in this guide are fixed — `npm test` 718/718, `npx tsc --noEmit` 0 errors, `npm run build` runs the PWA step and `next build`, and a smoke run returns 200 for `/en`, `/fa`, `/en/countries`, `/fa/categories`, `/en/search`, `/en/recipes/ghormeh-sabzi`, `/robots.txt`, `/sitemap.xml` with `<html lang="fa" dir="rtl">`. Where a section below still calls a P0 gap open, read it as the finding that has since been closed; the full list and the remaining gaps are in `00-qa-code-review.md` → *Resolution status*.
+
+
 - **Subject**: `ehssanehs/cookella` pull request #1, branch `orchestrator/run-3qj038s6`
   (commit `c17b04e`), delivered by the AI Development Orchestrator.
 - **Method**: fresh clone, `npm ci`, `npm test`, `npm run build`, `npx next build`,
@@ -109,3 +112,23 @@ the other seven components are hook-free. This is not a defect.
 6. Add the missing page routes (`/[locale]`, sitemap/robots) and UI pages for cookbook, shopping,
    meal plans, profile, submissions, moderation and admin; wire password-recovery consumption and
    `POST /api/uploads`.
+
+## Resolution status (commit `2dc55c0`, same branch)
+
+Re-verified after the fixes landed on this branch:
+
+| Finding in §3 | Status | Evidence |
+| --- | --- | --- |
+| 1. Missing root layout → `next build` fails | **fixed** | `src/app/layout.tsx` + `src/proxy.ts`; `npm run build` succeeds (22 routes); `/fa` renders `<html lang="fa" dir="rtl">` |
+| 2. 270 `tsc` errors | **fixed** | `npx tsc --noEmit` → 0 errors (`"types": ["node"]`, `moduleResolution: "bundler"`); the fix also caught a real bug — the auth pages read `direction` instead of `dir` from `getHtmlAttributes` |
+| 3. `npm run build` is not a Next build | **fixed** | script runs the PWA step and `next build`; `start` is `next start` |
+| 4. `npm start` ran the scaffold stub | **fixed** | `src/index.ts` removed; smoke run: `/` 307 → `/en`, `/en` `/fa` `/en/countries` `/fa/categories` `/en/search` `/en/recipes/ghormeh-sabzi` 200 |
+| 5. Missing PWA icons (1 failing test) | **fixed** | PNGs regenerated and committed; `npm test` → 718/718 |
+| 6. 194 `.npm/_cacache` files committed | **fixed** | untracked; `.npm/`, `.turbo/`, `*.tsbuildinfo` ignored |
+| Missing `/[locale]` homepage, `sitemap.xml`, `robots.txt` | **fixed** | new routes; `/sitemap.xml` and `/robots.txt` return 200 with the request origin (or `COOKELLA_SITE_URL`) as base |
+
+Still open (product scope, no longer build blockers): UI pages for cookbook, shopping lists, meal
+plans, profile/preferences, submissions, moderation, admin and creator profiles; consuming a
+password-recovery code; `POST /api/uploads`; in-memory rate limiting wired only to auth routes and
+keyed on `X-Forwarded-For`; `npm run seed` reactivating the demo accounts; no retention for uploads
+or backups; `analytics_events` without a reader/writer.

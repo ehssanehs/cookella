@@ -1,5 +1,8 @@
 # Cookella — بازبینی کیفیت کد PR #1
 
+> **به‌روزرسانی (کامیت `2dc55c0` روی `orchestrator/run-3qj038s6`):** موانع تحویل که در این راهنما توصیف شده‌اند رفع شدند — `npm test` برابر ۷۱۸/۷۱۸، `npx tsc --noEmit` صفر خطا، `npm run build` هر دو مرحلهٔ PWA و `next build` را اجرا می‌کند، و اجرای دود برای `/en`، `/fa`، `/en/countries`، `/fa/categories`، `/en/search`، `/en/recipes/ghormeh-sabzi`، `/robots.txt` و `/sitemap.xml` کد ۲۰۰ برگرداند و صفحهٔ فارسی `<html lang="fa" dir="rtl">` دارد. هرجا در این راهنما نوشته شده شکافی باز است، همان یافته‌ای است که از آن زمان بسته شده؛ فهرست کامل و شکاف‌های باقی‌مانده در `00-qa-code-review.md` بخش «وضعیت رفع» آمده است.
+
+
 - **موضوع**: پول‌ریکوئست شمارهٔ ۱ مخزن `ehssanehs/cookella`، شاخهٔ `orchestrator/run-3qj038s6`
   (کامیت `c17b04e`)، تحویل‌شده توسط AI Development Orchestrator.
 - **روش کار**: کلون تازه، `npm ci`، `npm test`، `npm run build`، `npx next build`،
@@ -107,3 +110,23 @@
 6. افزودن مسیرهای صفحه‌ای گم‌شده (`/[locale]`، sitemap/robots) و صفحات کتاب آشپزی، خرید، برنامهٔ
    وعده، پروفایل، ارسال دستور، بازبینی و مدیریت؛ وصل‌کردن مصرف کد بازیابی رمز و
    `POST /api/uploads`.
+
+## وضعیت رفع (کامیت `2dc55c0`، همان شاخه)
+
+پس از اعمال اصلاحات روی این شاخه دوباره بررسی شد:
+
+| یافتهٔ بخش ۳ | وضعیت | شاهد |
+| --- | --- | --- |
+| ۱. نبود root layout → شکست `next build` | **رفع شد** | `src/app/layout.tsx` + `src/proxy.ts`؛ `npm run build` موفق (۲۲ مسیر)؛ `/fa` خروجی `<html lang="fa" dir="rtl">` |
+| ۲. ۲۷۰ خطای `tsc` | **رفع شد** | `npx tsc --noEmit` → صفر خطا (`"types": ["node"]`، `moduleResolution: "bundler"`)؛ حین رفع یک باگ واقعی هم پیدا شد: صفحه‌های احراز هویت به‌جای `dir` مقدار `direction` را از `getHtmlAttributes` می‌خواندند |
+| ۳. `npm run build` بیلد Next نبود | **رفع شد** | اسکریپت ابتدا PWA و سپس `next build` را اجرا می‌کند؛ `start` برابر `next start` است |
+| ۴. `npm start` اسکلت اولیه را اجرا می‌کرد | **رفع شد** | `src/index.ts` حذف شد؛ اجرای دود: `/` با ۳۰۷ به `/en`، و `/en` `/fa` `/en/countries` `/fa/categories` `/en/search` `/en/recipes/ghormeh-sabzi` کد ۲۰۰ |
+| ۵. نبود آیکون‌های PWA (۱ تست ناموفق) | **رفع شد** | PNG‌ها بازتولید و کامیت شدند؛ `npm test` → ۷۱۸/۷۱۸ |
+| ۶. ۱۹۴ فایل `.npm/_cacache` کامیت‌شده | **رفع شد** | از ردیابی خارج شد؛ `.npm/`، `.turbo/` و `*.tsbuildinfo` در `.gitignore` |
+| نبود صفحهٔ `/[locale]`، `sitemap.xml` و `robots.txt` | **رفع شد** | مسیرهای جدید؛ `/sitemap.xml` و `/robots.txt` با مبنای origin درخواست (یا `COOKELLA_SITE_URL`) کد ۲۰۰ و محتوای درست می‌دهند |
+
+باز مانده (دامنهٔ محصول، دیگر مانع بیلد نیست): صفحه‌های UI برای کتاب آشپزی، سبد خرید، برنامهٔ وعده،
+پروفایل/تنظیمات، ارسال‌ها، بازبینی، مدیریت و پروفایل سازنده؛ مصرف کد بازیابی رمز؛
+`POST /api/uploads`؛ محدودکنندهٔ نرخ درون‌حافظه فقط روی مسیرهای auth با کلید `X-Forwarded-For`؛
+فعال‌شدن دوبارهٔ حساب‌های نمونه با `npm run seed`؛ نبود نگهداشت برای آپلودها و پشتیبان‌ها؛ جدول
+`analytics_events` بدون خواننده/نویسنده.

@@ -1,5 +1,8 @@
 # Deploying Cookella on cPanel
 
+> **Update (commit `2dc55c0` on `orchestrator/run-3qj038s6`):** the delivery blockers described in this guide are fixed — `npm test` 718/718, `npx tsc --noEmit` 0 errors, `npm run build` runs the PWA step and `next build`, and a smoke run returns 200 for `/en`, `/fa`, `/en/countries`, `/fa/categories`, `/en/search`, `/en/recipes/ghormeh-sabzi`, `/robots.txt`, `/sitemap.xml` with `<html lang="fa" dir="rtl">`. Where a section below still calls a P0 gap open, read it as the finding that has since been closed; the full list and the remaining gaps are in `00-qa-code-review.md` → *Resolution status*.
+
+
 This guide covers running Cookella on shared cPanel hosting through the
 **Setup Node.js App** feature (Phusion Passenger). It is written for the
 Cookella repository at `github.com/ehssanehs/cookella`, PR #1.

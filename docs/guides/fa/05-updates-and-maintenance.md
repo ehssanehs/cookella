@@ -1,5 +1,8 @@
 # Cookella — به‌روزرسانی و نگه‌داری
 
+> **به‌روزرسانی (کامیت `2dc55c0` روی `orchestrator/run-3qj038s6`):** موانع تحویل که در این راهنما توصیف شده‌اند رفع شدند — `npm test` برابر ۷۱۸/۷۱۸، `npx tsc --noEmit` صفر خطا، `npm run build` هر دو مرحلهٔ PWA و `next build` را اجرا می‌کند، و اجرای دود برای `/en`، `/fa`، `/en/countries`، `/fa/categories`، `/en/search`، `/en/recipes/ghormeh-sabzi`، `/robots.txt` و `/sitemap.xml` کد ۲۰۰ برگرداند و صفحهٔ فارسی `<html lang="fa" dir="rtl">` دارد. هرجا در این راهنما نوشته شده شکافی باز است، همان یافته‌ای است که از آن زمان بسته شده؛ فهرست کامل و شکاف‌های باقی‌مانده در `00-qa-code-review.md` بخش «وضعیت رفع» آمده است.
+
+
 مکمل سند `02-deployment-linux.md`. آن سند سرور را توصیف می‌کند (کاربر `cookella`،
 `/opt/cookella`، داده در `/var/lib/cookella`، یونیت systemd به‌نام `cookella`، nginx و TLS). این
 سند درباره چیزی است که بعد از استقرار اول پیش می‌آید: نحوه رسیدن به‌روزرسانی‌ها، ترتیب ایمن
