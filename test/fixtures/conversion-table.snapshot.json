@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "baseUnits": {
+    "volume": "ml",
+    "mass": "g"
+  },
+  "rounding": {
+    "unitlessStep": 0.25,
+    "defaultStep": 0.25,
+    "precisionDigits": 6,
+    "minimumPositiveStep": true
+  },
+  "systems": {
+    "metric": [
+      "mg",
+      "g",
+      "kg",
+      "ml",
+      "l"
+    ],
+    "imperial": [
+      "oz",
+      "lb",
+      "tsp",
+      "tbsp",
+      "fl-oz",
+      "cup",
+      "pint",
+      "quart",
+      "gallon"
+    ]
+  },
+  "units": {
+    "ml": {
+      "dimension": "volume",
+      "system": "metric",
+      "factorToBase": 1,
+      "step": 5,
+      "label": {
+        "en": "ml",
+        "fa": "میلی‌لیتر"
+      }
+    },
+    "l": {
+      "dimension": "volume",
+      "system": "metric",
+      "factorToBase": 1000,
+      "step": 0.05,
+      "label": {
+        "en": "l",
+        "fa": "لیتر"
+      }
+    },
+    "mg": {
+      "dimension": "mass",
+      "system": "metric",
+      "factorToBase": 0.001,
+      "step": 1,
+      "label": {
+        "en": "mg",
+        "fa": "میلی‌گرم"
+      }
+    },
+    "g": {
+      "dimension": "mass",
+      "system": "metric",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "g",
+        "fa": "گرم"
+      }
+    },
+    "kg": {
+      "dimension": "mass",
+      "system": "metric",
+      "factorToBase": 1000,
+      "step": 0.05,
+      "label": {
+        "en": "kg",
+        "fa": "کیلوگرم"
+      }
+    },
+    "tsp": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 4.92892159375,
+      "step": 0.25,
+      "label": {
+        "en": "tsp",
+        "fa": "قاشق چای‌خوری"
+      }
+    },
+    "tbsp": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 14.78676478125,
+      "step": 0.5,
+      "label": {
+        "en": "tbsp",
+        "fa": "قاشق غذاخوری"
+      }
+    },
+    "fl-oz": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 29.5735295625,
+      "step": 0.25,
+      "label": {
+        "en": "fl oz",
+        "fa": "اونس مایع"
+      }
+    },
+    "cup": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 236.5882365,
+      "step": 0.25,
+      "label": {
+        "en": "cup",
+        "fa": "پیمانه"
+      }
+    },
+    "pint": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 473.176473,
+      "step": 0.25,
+      "label": {
+        "en": "pint",
+        "fa": "پاینت"
+      }
+    },
+    "quart": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 946.352946,
+      "step": 0.25,
+      "label": {
+        "en": "quart",
+        "fa": "کوارت"
+      }
+    },
+    "gallon": {
+      "dimension": "volume",
+      "system": "imperial",
+      "factorToBase": 3785.411784,
+      "step": 0.25,
+      "label": {
+        "en": "gallon",
+        "fa": "گالن"
+      }
+    },
+    "oz": {
+      "dimension": "mass",
+      "system": "imperial",
+      "factorToBase": 28.349523125,
+      "step": 0.25,
+      "label": {
+        "en": "oz",
+        "fa": "اونس"
+      }
+    },
+    "lb": {
+      "dimension": "mass",
+      "system": "imperial",
+      "factorToBase": 453.59237,
+      "step": 0.25,
+      "label": {
+        "en": "lb",
+        "fa": "پوند"
+      }
+    },
+    "piece": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "piece",
+        "fa": "عدد"
+      }
+    },
+    "clove": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "clove",
+        "fa": "حبه"
+      }
+    },
+    "slice": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "slice",
+        "fa": "برش"
+      }
+    },
+    "whole": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "whole",
+        "fa": "عدد کامل"
+      }
+    },
+    "item": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "item",
+        "fa": "مورد"
+      }
+    },
+    "stalk": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "stalk",
+        "fa": "ساقه"
+      }
+    },
+    "sprig": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "sprig",
+        "fa": "شاخه"
+      }
+    },
+    "leaf": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "leaf",
+        "fa": "برگ"
+      }
+    },
+    "bunch": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "bunch",
+        "fa": "دسته"
+      }
+    },
+    "can": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "can",
+        "fa": "قوطی"
+      }
+    },
+    "jar": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "jar",
+        "fa": "شیشه"
+      }
+    },
+    "packet": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "packet",
+        "fa": "بسته"
+      }
+    },
+    "pinch": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "pinch",
+        "fa": "سرگوشه"
+      }
+    },
+    "dash": {
+      "dimension": "count",
+      "system": "none",
+      "factorToBase": 1,
+      "step": 1,
+      "label": {
+        "en": "dash",
+        "fa": "کمی"
+      }
+    }
+  },
+  "aliases": {
+    "milliliter": "ml",
+    "milliliters": "ml",
+    "millilitre": "ml",
+    "millilitres": "ml",
+    "liter": "l",
+    "liters": "l",
+    "litre": "l",
+    "litres": "l",
+    "milligram": "mg",
+    "milligrams": "mg",
+    "milligramme": "mg",
+    "gram": "g",
+    "grams": "g",
+    "gramme": "g",
+    "grammes": "g",
+    "kilogram": "kg",
+    "kilograms": "kg",
+    "kilogramme": "kg",
+    "teaspoon": "tsp",
+    "teaspoons": "tsp",
+    "tablespoon": "tbsp",
+    "tablespoons": "tbsp",
+    "tbs": "tbsp",
+    "fl oz": "fl-oz",
+    "floz": "fl-oz",
+    "fluid ounce": "fl-oz",
+    "fluid ounces": "fl-oz",
+    "cups": "cup",
+    "pints": "pint",
+    "pt": "pint",
+    "quarts": "quart",
+    "qt": "quart",
+    "gallons": "gallon",
+    "gal": "gallon",
+    "ounce": "oz",
+    "ounces": "oz",
+    "pound": "lb",
+    "pounds": "lb",
+    "lbs": "lb",
+    "pieces": "piece",
+    "pc": "piece",
+    "pcs": "piece",
+    "cloves": "clove",
+    "slices": "slice",
+    "items": "item",
+    "stalks": "stalk",
+    "sprigs": "sprig",
+    "leaves": "leaf",
+    "bunches": "bunch",
+    "cans": "can",
+    "jars": "jar",
+    "packets": "packet",
+    "pkg": "packet",
+    "pinches": "pinch",
+    "dashes": "dash"
+  },
+  "countUnits": [
+    "piece",
+    "clove",
+    "slice",
+    "whole",
+    "item",
+    "stalk",
+    "sprig",
+    "leaf",
+    "bunch",
+    "can",
+    "jar",
+    "packet",
+    "pinch",
+    "dash"
+  ],
+  "unitlessTokens": [
+    "",
+    "unit",
+    "units",
+    "to-taste"
+  ],
+  "densityUnit": "g/ml",
+  "densitiesGPerMl": {
+    "water": 1,
+    "milk": 1.03,
+    "oil": 0.92,
+    "flour": 0.53,
+    "rice": 0.78,
+    "sugar": 0.85,
+    "butter": 0.911,
+    "honey": 1.42,
+    "salt": 1.2
+  },
+  "densityAliases": {
+    "all-purpose flour": "flour",
+    "all purpose flour": "flour",
+    "plain flour": "flour",
+    "olive oil": "oil",
+    "vegetable oil": "oil",
+    "sunflower oil": "oil",
+    "canola oil": "oil",
+    "whole milk": "milk",
+    "skim milk": "milk",
+    "basmati rice": "rice",
+    "white rice": "rice",
+    "jasmine rice": "rice",
+    "long grain rice": "rice",
+    "granulated sugar": "sugar",
+    "white sugar": "sugar",
+    "unsalted butter": "butter",
+    "sea salt": "salt",
+    "table salt": "salt"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "cookella",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cookella",
+  "scripts": {
+    "dev": "next dev",
+    "test": "node scripts/node-run.mjs --test",
+    "build": "node scripts/node-run.mjs scripts/build-pwa.mjs",
+    "pwa:build": "node scripts/node-run.mjs scripts/build-pwa.mjs",
+    "start": "node src/index.ts",
+    "seed": "node scripts/node-run.mjs scripts/seed.ts",
+    "db:migrate": "node scripts/node-run.mjs scripts/db-migrate.mjs",
+    "backup": "node scripts/node-run.mjs scripts/backup.ts",
+    "restore": "node scripts/node-run.mjs scripts/restore.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
+  }
+}

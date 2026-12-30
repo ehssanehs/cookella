@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "cacheVersion": "cookella-v270736fb9343",
+  "cachePrefix": "cookella-",
+  "serviceWorker": "/sw.js",
+  "offlineUrl": "/offline.html",
+  "precacheUrls": [
+    "/",
+    "/en",
+    "/fa",
+    "/icons/apple-touch-icon.png",
+    "/icons/icon-192.png",
+    "/icons/icon-512.png",
+    "/icons/icon-maskable-512.png",
+    "/manifest.en.webmanifest",
+    "/manifest.fa.webmanifest",
+    "/manifest.webmanifest",
+    "/offline.html",
+    "/scripts/cooking-mode.js",
+    "/styles/cooking-mode.css",
+    "/styles/pwa.css"
+  ],
+  "manifests": [
+    {
+      "locale": "en",
+      "fileName": "manifest.webmanifest",
+      "path": "/manifest.webmanifest"
+    },
+    {
+      "locale": "en",
+      "fileName": "manifest.en.webmanifest",
+      "path": "/manifest.en.webmanifest"
+    },
+    {
+      "locale": "fa",
+      "fileName": "manifest.fa.webmanifest",
+      "path": "/manifest.fa.webmanifest"
+    }
+  ]
+}

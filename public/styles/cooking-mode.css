@@ -1,0 +1,102 @@
+/*
+ * Cookella cooking-mode styles.
+ * Logical properties only (LTR/RTL safe); large touch targets; reduced-motion
+ * support. Referenced by the service worker's cooking-mode asset cache.
+ */
+
+.cooking-mode {
+  --cooking-step-size: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+.cooking-mode__progress {
+  block-size: 0.5rem;
+  background: #f5f5f4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cooking-mode__progress-bar {
+  block-size: 100%;
+  inline-size: 0%;
+  background: #c2410c;
+  transition: inline-size 200ms ease-out;
+}
+
+.cooking-mode__step {
+  font-size: var(--cooking-step-size);
+  line-height: 1.7;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.cooking-mode__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.cooking-mode__button {
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  padding-block: 0.6rem;
+  padding-inline: 1.1rem;
+  border: 1px solid #c2410c;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #9a3412;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cooking-mode__button--primary {
+  background: #c2410c;
+  color: #fff7ed;
+}
+
+.cooking-mode__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cooking-mode__checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cooking-mode__checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid #e7e5e4;
+  text-align: start;
+}
+
+.cooking-mode__checklist input[type="checkbox"] {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  accent-color: #c2410c;
+}
+
+.cooking-mode__timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cooking-mode__progress-bar {
+    transition: none;
+  }
+}

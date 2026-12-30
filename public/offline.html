@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c2410c">
+  <meta name="description" content="Cookella offline fallback page">
+  <title>Cookella — Offline</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/pwa.css">
+</head>
+<body>
+  <main class="pwa-offline" id="main">
+    <p class="pwa-brand">Cookella</p>
+    <section class="pwa-offline__panel" lang="en" dir="ltr">
+      <h1>You are offline</h1>
+      <p>Your saved recipes and any cooking session in progress are still available on this device.</p>
+      <p class="pwa-offline__actions">
+        <a href="/en/cookbook">Open my cookbook</a>
+        <a href="/en">Try Cookella again</a>
+      </p>
+    </section>
+    <section class="pwa-offline__panel" lang="fa" dir="rtl">
+      <h1>شما آفلاین هستید</h1>
+      <p>دستور پخت‌های ذخیره‌شده و ادامهٔ حالت آشپزی شما همچنان روی این دستگاه در دسترس است.</p>
+      <p class="pwa-offline__actions">
+        <a href="/fa/cookbook">دفترچه آشپزی من</a>
+        <a href="/fa">تلاش دوباره در کوکلا</a>
+      </p>
+    </section>
+    <p class="pwa-offline__note" lang="en" dir="ltr">
+      When the connection returns, the page reloads automatically.
+    </p>
+  </main>
+  <script>
+    (function () {
+      window.addEventListener('online', function () {
+        if (navigator.onLine) window.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>

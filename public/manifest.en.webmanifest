@@ -1,0 +1,62 @@
+{
+  "id": "/en",
+  "name": "Cookella — Cook, Learn, Discover",
+  "short_name": "Cookella",
+  "description": "International cooking education and food discovery: recipes, step-by-step tutorials and an offline cooking mode.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#c2410c",
+  "background_color": "#fff7ed",
+  "categories": [
+    "food",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search recipes",
+      "short_name": "Search",
+      "url": "/en/search"
+    },
+    {
+      "name": "My cookbook",
+      "short_name": "Cookbook",
+      "url": "/en/cookbook"
+    },
+    {
+      "name": "Cooking mode",
+      "short_name": "Cook",
+      "url": "/en/cooking"
+    }
+  ]
+}

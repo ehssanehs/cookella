@@ -1,0 +1,62 @@
+{
+  "id": "/fa",
+  "name": "کوکلا — آشپزی، یادگیری، کشف",
+  "short_name": "کوکلا",
+  "description": "آموزش بین‌المللی آشپزی و کشف غذا: دستور پخت‌ها، آموزش گام‌به‌گام و حالت آشپزی آفلاین.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/fa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#c2410c",
+  "background_color": "#fff7ed",
+  "categories": [
+    "food",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "جستجوی دستور پخت",
+      "short_name": "جستجو",
+      "url": "/fa/search"
+    },
+    {
+      "name": "دفترچه آشپزی من",
+      "short_name": "دفترچه",
+      "url": "/fa/cookbook"
+    },
+    {
+      "name": "حالت آشپزی",
+      "short_name": "آشپزی",
+      "url": "/fa/cooking"
+    }
+  ]
+}
