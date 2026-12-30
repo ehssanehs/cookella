@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+# Runtime data: SQLite database and user uploads (never commit user files).
+data/
+# Next.js build/dev artifacts and generated scaffolding.
+.next/
+# Local tool caches and TypeScript build artefacts.
+.npm/
+.turbo/
+*.tsbuildinfo
