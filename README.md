@@ -13,6 +13,28 @@ product, and no video-generation service is called — the "AI-Generated
 Cooking Videos" section of `docs/COOKELLA-PRODUCT-REQUIREMENTS.md` is
 deferred.
 
+## Documentation
+
+Bilingual guides (English and Persian) live under [`docs/guides/`](docs/guides/README.md):
+
+- [Features and capabilities](docs/guides/en/01-features-and-capabilities.md) ·
+  [Persian](docs/guides/fa/01-features-and-capabilities.md)
+- Deployment: [Linux](docs/guides/en/02-deployment-linux.md) ·
+  [cPanel](docs/guides/en/03-deployment-cpanel.md) ·
+  [aaPanel](docs/guides/en/04-deployment-aapanel.md)
+- [Updates and maintenance](docs/guides/en/05-updates-and-maintenance.md)
+- User guides: [discovery and search](docs/guides/en/06-discovery-and-search.md) ·
+  [recipes and cooking](docs/guides/en/07-recipes-and-cooking.md) ·
+  [account, cookbook, shopping, meal plans](docs/guides/en/08-account-cookbook-shopping-meal-plans.md) ·
+  [community, submissions, moderation](docs/guides/en/09-community-reviews-submissions-moderation.md) ·
+  [admin and operations](docs/guides/en/10-admin-and-operations.md)
+- [QA code review of this branch](docs/guides/en/00-qa-code-review.md) — read this before deploying:
+  it lists the verified gaps (missing root layout, `tsc` errors, PWA-only build script, commit
+  hygiene) with the fix order.
+
+The Persian index is [`docs/guides/fa/README.md`](docs/guides/fa/README.md); every English guide has
+a Persian counterpart in `docs/guides/fa/`.
+
 ## Prerequisites
 
 - Node.js 24 or newer (verified on Node 26.x). Any release that ships
