@@ -464,7 +464,7 @@ export function renderSitemapXml(entries: readonly SitemapEntry[]): string {
     if (typeof entry.lastmod === 'string' && entry.lastmod !== '') {
       lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
     }
-    if (typeof entry.changefreq === 'string' && entry.changefreq !== '') {
+    if (typeof entry.changefreq === 'string' && (entry.changefreq as string) !== '') {
       lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);
     }
     if (typeof entry.priority === 'number' && Number.isFinite(entry.priority)) {

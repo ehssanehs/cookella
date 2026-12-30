@@ -528,7 +528,7 @@ export interface RecipeCategoryInput {
   readonly id: number;
   readonly slug: string;
   readonly names: LocalizedPair;
-  readonly description?: LocalizedPair | null;
+  readonly description?: LocalizedPair | NullableLocalizedPair | null;
 }
 
 export interface RecipeTagInput {
@@ -1123,7 +1123,7 @@ function buildCategory(
   const description =
     category.description === null || category.description === undefined
       ? null
-      : pickLocalized(category.description, locale);
+      : pickNullableLocalized(category.description, locale);
   return Object.freeze({
     id: nonNegativeInt(category.id, 0),
     slug: asString(category.slug),

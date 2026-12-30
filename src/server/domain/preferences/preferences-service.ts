@@ -857,7 +857,7 @@ export function recordConsent(
     });
   }
   const policyVersion = parsePolicyVersion(input.policyVersion);
-  const now = normalizeNow(input.now);
+  const now = normalizeNow(input.now as Date | string | number | undefined);
 
   db.exec('BEGIN IMMEDIATE');
   try {

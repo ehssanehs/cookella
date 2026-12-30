@@ -60,20 +60,20 @@ const ALL_PERMISSIONS: readonly AdminPermission[] = Object.freeze([
 export const ROLE_PERMISSIONS: Readonly<
   Record<AdminRole, readonly AdminPermission[]>
 > = Object.freeze({
-  user: Object.freeze([]),
-  creator: Object.freeze([]),
-  support: Object.freeze(['homepage.read', 'seo.read']),
+  user: Object.freeze([] as AdminPermission[]),
+  creator: Object.freeze([] as AdminPermission[]),
+  support: Object.freeze(['homepage.read', 'seo.read'] as AdminPermission[]),
   translator: Object.freeze([
     'homepage.read',
     'seo.read',
     'seo.write',
     'workflow.read',
-  ]),
+  ] as AdminPermission[]),
   moderator: Object.freeze([
     'homepage.read',
     'workflow.read',
     'workflow.write',
-  ]),
+  ] as AdminPermission[]),
   editor: Object.freeze([
     'homepage.read',
     'homepage.write',
@@ -81,9 +81,9 @@ export const ROLE_PERMISSIONS: Readonly<
     'seo.write',
     'workflow.read',
     'workflow.write',
-  ]),
+  ] as AdminPermission[]),
   content_admin: ALL_PERMISSIONS,
-  creator_manager: Object.freeze(['homepage.read']),
+  creator_manager: Object.freeze(['homepage.read'] as AdminPermission[]),
   super_admin: ALL_PERMISSIONS,
 });
 

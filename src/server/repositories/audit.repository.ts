@@ -112,7 +112,7 @@ export function ensureAuditLogTable(db: DatabaseSync): void {
 export function appendAuditLog(
   db: DatabaseSync,
   entry: AuditLogEntryInput,
-  now: () => Date = Date.now,
+  now: () => Date = () => new Date(),
 ): number {
   const result = db
     .prepare(

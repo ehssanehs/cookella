@@ -6,5 +6,7 @@ coverage/
 data/
 # Next.js build/dev artifacts and generated scaffolding.
 .next/
-next-env.d.ts
-AGENTS.md
+# Local tool caches and TypeScript build artefacts.
+.npm/
+.turbo/
+*.tsbuildinfo

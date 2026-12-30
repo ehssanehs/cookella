@@ -162,7 +162,7 @@ export function ensureNotificationsTable(db: DatabaseSync): void {
 export function createNotification(
   db: DatabaseSync,
   input: CreateNotificationInput,
-  now: () => Date = Date.now,
+  now: () => Date = () => new Date(),
 ): NotificationRecord {
   if (
     input === null ||
@@ -285,7 +285,7 @@ export function markNotificationRead(
   db: DatabaseSync,
   userId: number,
   notificationId: number,
-  now: () => Date = Date.now,
+  now: () => Date = () => new Date(),
 ): NotificationRecord | null {
   if (
     typeof userId !== 'number' ||

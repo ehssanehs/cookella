@@ -20,7 +20,7 @@ export default async function LoginPage({ params }: LoginPageProps) {
   const { locale: rawLocale } = await params;
   const locale = resolveLocaleCode(rawLocale);
   const strings = getAuthStrings(locale);
-  const { direction } = getHtmlAttributes(locale);
+  const { dir: direction } = getHtmlAttributes(locale);
 
   return (
     <AuthShell

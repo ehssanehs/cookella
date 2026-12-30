@@ -7,13 +7,14 @@
   "scripts": {
     "dev": "next dev",
     "test": "node scripts/node-run.mjs --test",
-    "build": "node scripts/node-run.mjs scripts/build-pwa.mjs",
+    "build": "node scripts/node-run.mjs scripts/build-pwa.mjs && next build",
     "pwa:build": "node scripts/node-run.mjs scripts/build-pwa.mjs",
-    "start": "node src/index.ts",
+    "start": "next start",
     "seed": "node scripts/node-run.mjs scripts/seed.ts",
     "db:migrate": "node scripts/node-run.mjs scripts/db-migrate.mjs",
     "backup": "node scripts/node-run.mjs scripts/backup.ts",
-    "restore": "node scripts/node-run.mjs scripts/restore.ts"
+    "restore": "node scripts/node-run.mjs scripts/restore.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -24,5 +25,8 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

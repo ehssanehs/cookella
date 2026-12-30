@@ -603,12 +603,16 @@ export class ReportRepository {
       );
     }
 
-    let limit = options.limit ?? 50;
-    if (typeof limit !== 'number' || !Number.isFinite(limit) || limit < 1) limit = 50;
-    limit = Math.min(Math.floor(limit), 200);
-    let offset = options.offset ?? 0;
-    if (typeof offset !== 'number' || !Number.isFinite(offset) || offset < 0) offset = 0;
-    offset = Math.floor(offset);
+    const rawLimit = (options as { limit?: unknown }).limit;
+    const limit: number =
+      typeof rawLimit === 'number' && Number.isFinite(rawLimit) && rawLimit >= 1
+        ? Math.min(Math.floor(rawLimit), 200)
+        : 50;
+    const rawOffset = (options as { offset?: unknown }).offset;
+    const offset: number =
+      typeof rawOffset === 'number' && Number.isFinite(rawOffset) && rawOffset >= 0
+        ? Math.floor(rawOffset)
+        : 0;
 
     const where: string[] = [];
     const params: Array<string | number> = [];

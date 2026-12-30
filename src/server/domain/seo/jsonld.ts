@@ -357,7 +357,7 @@ function buildInstructions(
       continue;
     }
     if (!isPlainObject(entry)) continue;
-    const step = entry as RecipeJsonLdStepInput;
+    const step = entry as unknown as RecipeJsonLdStepInput;
     const text = cleanSeoText(step.text);
     if (text === '') continue;
     const position = steps.length + 1;

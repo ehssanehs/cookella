@@ -279,7 +279,7 @@ export class WorkflowRepository {
 
   constructor(db: DatabaseSync, options: WorkflowRepositoryOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.db.exec(WORKFLOW_DDL);
     ensureAuditLogTable(this.db);
     this.seedDefaults();

@@ -832,7 +832,7 @@ export function listOutboxMessages(
     .prepare(
       `SELECT ${OUTBOX_COLUMNS} FROM ${LOCAL_OUTBOX_TABLE} ${where} ORDER BY rowid ASC`,
     )
-    .all(...params) as OutboxRow[];
+    .all(...params) as unknown as OutboxRow[];
 
   return rows.map(mapOutboxRow);
 }
@@ -927,7 +927,7 @@ export function listSessionsForUser(db: DatabaseSync, userId: string): SessionRe
       `SELECT ${SESSION_COLUMNS} FROM ${AUTH_SESSIONS_TABLE}
         WHERE user_id = ? ORDER BY rowid ASC`,
     )
-    .all(userId) as SessionRow[];
+    .all(userId) as unknown as SessionRow[];
   return rows.map(mapSessionRow);
 }
 

@@ -555,7 +555,7 @@ export class SeoRepository {
 
   constructor(db: DatabaseSync, options: SeoRepositoryOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.db.exec(SEO_DDL);
     ensureAuditLogTable(this.db);
     this.ensureDefaults();

@@ -61,16 +61,17 @@ Then open http://localhost:3000/en (English) or http://localhost:3000/fa
 
 | Command | What it does |
 | --- | --- |
-| `npm install` | Installs the project dependencies (Next.js, React, TypeScript). The workspace ships a pre-populated npm cache (`.npm/`), so installation also succeeds with no registry access: `npm install --offline`. No registry account or API key is needed. |
+| `npm install` | Installs the project dependencies (Next.js, React, TypeScript, type definitions) into `node_modules/`. No registry account, API key or runtime service is required; install once and the test/build/run cycle works offline. |
 | `npm run dev` | Starts the Next.js development server (Turbopack) with hot reload on http://localhost:3000. |
-| `npm run build` | Deterministically generates the PWA artifacts into `public/` (locale web manifests, PNG app icons, versioned service worker) with no network access. Re-running with unchanged inputs produces byte-identical files. |
-| `npm start` | Runs the application entry point `src/index.ts` through Node. |
+| `npm run build` | Generates the PWA artifacts into `public/` (locale web manifests, PNG app icons, versioned service worker) and then runs the Next.js production build (`next build`), which produces `.next/` for `npm start`. Re-running the PWA step with unchanged inputs produces byte-identical files. |
+| `npm start` | Serves the production build with `next start` on http://localhost:3000. Run `npm run build` first. |
+| `npm run typecheck` | Runs `tsc --noEmit` over `src/`, `test/` and the Next.js generated types; it must report zero errors before shipping. |
 | `npm test` | Runs the whole test suite with the built-in `node --test` runner (recursive discovery of the `test/*.test.mjs` files). No test framework dependency. |
 | `npm run seed` | Applies pending migrations, then idempotently upserts the bilingual sample catalogue: taxonomy (countries, regions, categories, tags), 26 published recipes with localized names/descriptions, structured ingredients and ordered steps, demo accounts, plans/prices/entitlements, coupons, runtime config, homepage modules, SEO metadata and food-safety guidance. Flags: `--db <path>`, `--dry-run` (report only, write nothing). |
 | `npm run db:migrate` | Applies pending SQL migrations from `src/db/migrations/` only (ordered, transactional, idempotent). Flags: `--db <path>`; honours `COOKELLA_DB`. |
 | `npm run backup` | Copies the database to a timestamped, integrity-checked snapshot in `data/backups/` using `VACUUM INTO`, so no `-wal`/`-shm` sidecars are needed. Flags: `--db <path>`, `--dir <path>`. |
 | `npm run restore` | Verifies a backup with `PRAGMA integrity_check`, stages it beside the target and atomically swaps it in. Usage: `npm run restore -- data/backups/cookella-<timestamp>.db [--db <path>]`. Stop the app before restoring. |
-| `npm run pwa:build` | Alias of `npm run build`. |
+| `npm run pwa:build` | Runs only the PWA-artifact step of `npm run build` (the first half of the build). |
 
 Both backup scripts print a JSON report and exit non-zero on failure. See
 [Backup and restore](#backup-and-restore) for the full behaviour.

@@ -3769,8 +3769,10 @@ export function main(argv: readonly string[]): number {
   }
 
   try {
-    const runOptions: SeedOptions = { dryRun: options.dryRun };
-    if (options.dbPath !== undefined) runOptions.dbPath = options.dbPath;
+    const runOptions: SeedOptions =
+      options.dbPath === undefined
+        ? { dryRun: options.dryRun }
+        : { dryRun: options.dryRun, dbPath: options.dbPath };
     const result = runSeed(runOptions);
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return 0;

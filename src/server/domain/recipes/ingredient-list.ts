@@ -270,7 +270,7 @@ function buildIngredientLine(
   if (!unitExists(unitLabel)) unitLabel = unit === '' ? '' : unit;
 
   const unmeasured = quantity === null;
-  const displayQuantity = unmeasured ? '' : formatQuantity(quantity, locale);
+  const displayQuantity = unmeasured || quantity === null ? '' : formatQuantity(quantity, locale);
   const displayQuantityWithUnit = unmeasured
     ? ''
     : unitLabel === ''

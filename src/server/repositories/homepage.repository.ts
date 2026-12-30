@@ -359,7 +359,7 @@ export class HomepageRepository {
 
   constructor(db: DatabaseSync, options: HomepageRepositoryOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.db.exec(HOMEPAGE_DDL);
     ensureAuditLogTable(this.db);
   }

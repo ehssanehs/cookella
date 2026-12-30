@@ -32,7 +32,7 @@ export function withSavepoint<T>(db: DatabaseSync, fn: () => T): T {
 }
 
 /** Returns the current UTC time as an ISO-8601 string. */
-export function isoNow(now: () => Date = Date.now): string {
+export function isoNow(now: () => Date = () => new Date()): string {
   const value = now();
   return (value instanceof Date ? value : new Date(value)).toISOString();
 }

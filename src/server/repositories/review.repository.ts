@@ -593,7 +593,7 @@ export class ReviewRepository {
 
   constructor(db: DatabaseSync, options: ReviewRepositoryOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.idFactory = options.idFactory ?? randomUUID;
     this.db.exec(REVIEWS_DDL);
   }

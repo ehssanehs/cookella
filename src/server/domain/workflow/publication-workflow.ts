@@ -28,18 +28,18 @@ export type SubmissionWorkflowState =
 export const SUBMISSION_WORKFLOW_TRANSITIONS: Readonly<
   Record<SubmissionWorkflowState, readonly SubmissionWorkflowState[]>
 > = Object.freeze({
-  draft: Object.freeze(['submitted', 'archived']),
-  submitted: Object.freeze(['under_review', 'rejected', 'archived']),
+  draft: Object.freeze(['submitted', 'archived'] as SubmissionWorkflowState[]),
+  submitted: Object.freeze(['under_review', 'rejected', 'archived'] as SubmissionWorkflowState[]),
   under_review: Object.freeze([
     'changes_requested',
     'approved',
     'rejected',
     'archived',
-  ]),
-  changes_requested: Object.freeze(['submitted', 'archived']),
-  approved: Object.freeze(['published', 'rejected', 'archived']),
-  published: Object.freeze(['archived']),
-  rejected: Object.freeze(['archived']),
+  ] as SubmissionWorkflowState[]),
+  changes_requested: Object.freeze(['submitted', 'archived'] as SubmissionWorkflowState[]),
+  approved: Object.freeze(['published', 'rejected', 'archived'] as SubmissionWorkflowState[]),
+  published: Object.freeze(['archived'] as SubmissionWorkflowState[]),
+  rejected: Object.freeze(['archived'] as SubmissionWorkflowState[]),
   archived: Object.freeze([]),
 });
 

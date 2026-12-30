@@ -404,7 +404,7 @@ export class AdminConfigRepository {
 
   constructor(db: DatabaseSync, options: AdminConfigRepositoryOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.db.exec(CONFIG_DDL);
     ensureAuditLogTable(this.db);
   }

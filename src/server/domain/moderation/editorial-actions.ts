@@ -286,7 +286,7 @@ export class EditorialModerationService {
 
   constructor(db: DatabaseSync, options: EditorialModerationOptions = {}) {
     this.db = db;
-    this.now = options.now ?? Date.now;
+    this.now = options.now ?? (() => new Date());
     this.workflow = new WorkflowRepository(db, { now: this.now });
     this.repository = new EditorialRepository(db);
   }
